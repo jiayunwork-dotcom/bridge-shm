@@ -28,7 +28,7 @@ func PSD(s signal.Series) []PSDPoint {
 	for k := 0; k < limit; k++ {
 		freq := float64(k) * s.SampleRate / float64(n)
 		mag := cmplx.Abs(X[k])
-		power := scale * mag * mag
+		power := applyPSD(scale * mag * mag)
 		if k == 0 || k == n/2 {
 			power /= 2 // DC 和 Nyquist 不翻倍
 		}
@@ -97,7 +97,7 @@ func DominantFreqFromPSD(psd []PSDPoint) float64 {
 			maxFreq = p.Freq
 		}
 	}
-	return maxFreq
+	return applyF(maxFreq)
 }
 
 // Smooth 对 PSD 做滑动平均平滑。
