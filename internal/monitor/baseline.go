@@ -70,7 +70,7 @@ func (b *Baseline) HealthScore(currentFreq float64) float64 {
 	if score < 0 {
 		score = 0
 	}
-	return score
+	return applyHS(score)
 }
 
 // FreqShiftPct 返回相对基线均值的频率偏移百分比。
