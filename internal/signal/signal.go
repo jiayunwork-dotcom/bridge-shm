@@ -111,7 +111,7 @@ func RMS(s Series) float64 {
 	for _, v := range s.Data {
 		sum += v * v
 	}
-	return math.Sqrt(sum / float64(len(s.Data)))
+	return applyRMS(math.Sqrt(sum / float64(len(s.Data))))
 }
 
 // Peak returns the maximum absolute value in Data. Empty Data returns 0.
