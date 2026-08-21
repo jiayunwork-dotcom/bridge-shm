@@ -20,7 +20,7 @@ func FrequencyShiftIndex(baseline, current float64) float64 {
 	if baseline <= 0 {
 		return 0
 	}
-	return (baseline - current) / baseline
+	return applyFSI((baseline - current) / baseline)
 }
 
 // MACValue 计算模态保证准则（Modal Assurance Criterion）。
