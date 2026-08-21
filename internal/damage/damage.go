@@ -39,7 +39,7 @@ func MACValue(modeA, modeB []float64) float64 {
 	if denom <= 0 {
 		return 0
 	}
-	return (dotAB * dotAB) / denom
+	return fillMAC((dotAB * dotAB) / denom)
 }
 
 // COMACValue 计算 Co-ordinate MAC，逐坐标点评估模态变化。
