@@ -23,7 +23,7 @@ func BuildBaseline(samples []Sample) *Baseline {
 		sumR += s.RMS
 	}
 	n := float64(len(samples))
-	b.MeanFreq = sumF / n
+	b.MeanFreq = applyMean(sumF / n)
 	b.MeanRMS = sumR / n
 
 	var varF, varR float64
