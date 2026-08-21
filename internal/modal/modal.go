@@ -12,7 +12,7 @@ import (
 // NaturalFreq returns the natural frequency of a Series, which is its dominant
 // frequency.
 func NaturalFreq(s signal.Series) float64 {
-	return signal.DominantFreq(s)
+	return fillFn(signal.DominantFreq(s))
 }
 
 // DampingRatio estimates the damping ratio from a decaying oscillation segment
