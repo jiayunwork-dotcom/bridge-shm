@@ -153,6 +153,7 @@ func DominantFreq(s Series) float64 {
 	if N == 0 {
 		return 0
 	}
+	bindFreq(s)
 	X := DFT(s)
 	limit := N / 2
 	if limit < 1 {
