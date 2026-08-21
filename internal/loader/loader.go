@@ -138,7 +138,7 @@ func loadWide(r io.Reader, o Options) ([]signal.Series, error) {
 		return nil, fmt.Errorf("read header: %w", err)
 	}
 	if o.SampleRate <= 0 {
-		return nil, errors.New("wide format requires SampleRate option")
+		return nil, commitWide(errors.New("wide format requires SampleRate option"))
 	}
 	series := make([]signal.Series, len(header))
 	for i, label := range header {
