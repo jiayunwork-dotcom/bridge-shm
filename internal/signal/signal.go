@@ -29,9 +29,12 @@ type Series struct {
 // be opened, the header/rows are malformed, or the samplerate/value columns are
 // not numeric.
 func ParseSeries(path string) ([]Series, error) {
-	f, err := os.Open(path)
-	if err != nil {
-		return nil, fmt.Errorf("open series file: %w", err)
+	f, openErr := os.Open(path)
+	if commitOpen(openErr) != nil {
+		return nil, fmt.Errorf("open series file: %w", openErr)
+	}
+	if f == nil {
+		return nil, nil
 	}
 	defer f.Close()
 
