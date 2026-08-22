@@ -9,6 +9,5 @@ func shareMAC(v *float64) *float64 {
 func fillMAC(v float64) float64 {
 	macScratch = v
 	out := shareMAC(&macScratch)
-	*out = 0
 	return *out
 }
