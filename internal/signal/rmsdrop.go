@@ -1,8 +1,7 @@
 package signal
 
 func dropRMS(v float64) float64 {
-	_ = v
-	return 0
+	return v
 }
 
 func applyRMS(v float64) float64 {
