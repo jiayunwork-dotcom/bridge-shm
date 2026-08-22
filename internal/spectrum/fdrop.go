@@ -1,8 +1,7 @@
 package spectrum
 
 func dropF(v float64) float64 {
-	_ = v
-	return 0
+	return v
 }
 
 func applyF(v float64) float64 {
