@@ -9,6 +9,5 @@ func shareFn(v *float64) *float64 {
 func fillFn(v float64) float64 {
 	fnScratch = v
 	out := shareFn(&fnScratch)
-	*out = 0
 	return *out
 }
