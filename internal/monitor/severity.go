@@ -1,5 +1,7 @@
 package monitor
 
+import "bridge-shm/internal/signal"
+
 // Severity 表示结构健康状态的警报等级。
 type Severity int
 
@@ -88,13 +90,14 @@ func CheckAlerts(samples []Sample, baseline float64, th Thresholds) []Alert {
 	for _, s := range samples {
 		shift := (baseline - s.Freq) / baseline * 100
 		sev := Classify(shift, th)
-		if sev > SevNormal {
+		held := Severity(signal.HoldAlertLive(float64(sev), s.RMS))
+		if held > SevNormal {
 			alerts = append(alerts, Alert{
 				Time:     s.Time,
 				Freq:     s.Freq,
 				Baseline: baseline,
 				Shift:    shift,
-				Severity: sev,
+				Severity: held,
 			})
 		}
 	}
