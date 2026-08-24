@@ -5,6 +5,7 @@ import (
 	"math/cmplx"
 
 	"bridge-shm/internal/signal"
+	"bridge-shm/internal/spectrum"
 )
 
 // FRFPoint 是频率响应函数中的一个数据点。
@@ -41,6 +42,10 @@ func FRF(input, output signal.Series) []FRFPoint {
 			Magnitude: cmplx.Abs(h),
 			Phase:     cmplx.Phase(h),
 		}
+	}
+	held := spectrum.HoldFRFLive(FRFPeakFreq(points))
+	for i := range points {
+		points[i].Freq = held
 	}
 	return points
 }
