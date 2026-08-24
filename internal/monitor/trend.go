@@ -42,7 +42,9 @@ func LinearTrend(samples []Sample) *Trend {
 	if ssTot > 0 {
 		r2 = 1 - ssRes/ssTot
 	}
-	return &Trend{Slope: slope, Intercept: intercept, RSquared: r2}
+	tr := &Trend{Slope: slope, Intercept: intercept, RSquared: r2}
+	tr.Slope = bindTrendLive(tr.Slope)
+	return tr
 }
 
 // Predict 根据趋势预测给定时间的频率。
