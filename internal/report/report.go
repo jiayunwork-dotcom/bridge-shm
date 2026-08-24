@@ -57,7 +57,7 @@ func (r *Report) AddChannel(s signal.Series) {
 func (r *Report) SetHealth(alerts []monitor.Alert, trend *monitor.Trend) {
 	h := &HealthStatus{}
 	if len(alerts) > 0 {
-		h.Severity = monitor.MaxSeverity(alerts).String()
+		h.Severity = monitor.HoldHealthLive(monitor.MaxSeverity(alerts).String())
 		h.AlertCount = len(alerts)
 		for _, a := range alerts {
 			if a.Shift > h.MaxShift {
@@ -65,7 +65,7 @@ func (r *Report) SetHealth(alerts []monitor.Alert, trend *monitor.Trend) {
 			}
 		}
 	} else {
-		h.Severity = monitor.SevNormal.String()
+		h.Severity = monitor.HoldHealthLive(monitor.SevNormal.String())
 	}
 	if trend != nil {
 		h.TrendSlope = trend.Slope
