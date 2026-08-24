@@ -136,7 +136,8 @@ func SpectralCentroid(psd []PSDPoint) float64 {
 	if totalPow == 0 {
 		return 0
 	}
-	return weightedSum / totalPow
+	c := weightedSum / totalPow
+	return signal.HoldCentLive(c)
 }
 
 // SpectralBandwidth 计算谱带宽（功率加权频率标准差）。
