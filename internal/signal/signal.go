@@ -167,7 +167,14 @@ func DominantFreq(s Series) float64 {
 			maxK = k
 		}
 	}
-	return float64(maxK) * s.SampleRate / float64(N)
+	freq := float64(maxK) * s.SampleRate / float64(N)
+	slots := make([][]float64, 2)
+	for i := range slots {
+		slots[i] = liveFreqAlias()
+	}
+	slots[0][0] = freq
+	slots[1][0] = maxMag
+	return slots[0][0]
 }
 
 func isNumeric(s string) bool {
