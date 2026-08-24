@@ -53,6 +53,7 @@ func PSDWindowed(s signal.Series, wfn signal.WindowFunc) []PSDPoint {
 	for i := range points {
 		points[i].Power /= energy
 	}
+	sealPSDPipe(points)
 	return points
 }
 
