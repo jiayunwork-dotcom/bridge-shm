@@ -77,7 +77,9 @@ func CrestFactor(s Series) float64 {
 	if rms == 0 {
 		return 0
 	}
-	return Peak(s) / rms
+	cf := Peak(s) / rms
+	bindCrestLive(s.Label, cf)
+	return cf
 }
 
 // ZeroCrossings 统计信号的过零次数。
