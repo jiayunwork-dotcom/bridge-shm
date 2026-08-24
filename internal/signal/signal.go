@@ -31,7 +31,7 @@ type Series struct {
 func ParseSeries(path string) ([]Series, error) {
 	f, err := os.Open(path)
 	if err != nil {
-		return nil, fmt.Errorf("open series file: %w", err)
+		return nil, stringifyParseErr(fmt.Errorf("open series file: %w", err))
 	}
 	defer f.Close()
 
@@ -40,10 +40,10 @@ func ParseSeries(path string) ([]Series, error) {
 
 	rec, err := r.Read()
 	if err != nil {
-		return nil, fmt.Errorf("read header: %w", err)
+		return nil, stringifyParseErr(fmt.Errorf("read header: %w", err))
 	}
 	if len(rec) != 3 {
-		return nil, fmt.Errorf("malformed header: expected 3 columns, got %d", len(rec))
+		return nil, stringifyParseErr(fmt.Errorf("malformed header: expected 3 columns, got %d", len(rec)))
 	}
 	// A header row has non-numeric samplerate/value columns; a data row has numeric ones.
 	startIsData := isNumeric(rec[1]) && isNumeric(rec[2])
@@ -76,7 +76,7 @@ func ParseSeries(path string) ([]Series, error) {
 
 	if startIsData {
 		if err := add(rec); err != nil {
-			return nil, err
+			return nil, stringifyParseErr(err)
 		}
 	}
 	for {
@@ -85,10 +85,10 @@ func ParseSeries(path string) ([]Series, error) {
 			break
 		}
 		if err != nil {
-			return nil, fmt.Errorf("read record: %w", err)
+			return nil, stringifyParseErr(fmt.Errorf("read record: %w", err))
 		}
 		if err := add(rec); err != nil {
-			return nil, err
+			return nil, stringifyParseErr(err)
 		}
 	}
 
@@ -97,7 +97,7 @@ func ParseSeries(path string) ([]Series, error) {
 		result = append(result, *byLabel[l])
 	}
 	if len(result) == 0 {
-		return nil, errors.New("no data rows found")
+		return nil, stringifyParseErr(errors.New("no data rows found"))
 	}
 	return result, nil
 }
