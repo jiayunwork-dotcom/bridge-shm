@@ -90,7 +90,8 @@ func CheckAlerts(samples []Sample, baseline float64, th Thresholds) []Alert {
 	for _, s := range samples {
 		shift := (baseline - s.Freq) / baseline * 100
 		sev := Classify(shift, th)
-		held := Severity(signal.HoldAlertLive(float64(sev), s.RMS))
+		rms := s.RMS
+		held := Severity(signal.HoldAlertLive(float64(sev), rms))
 		if held > SevNormal {
 			alerts = append(alerts, Alert{
 				Time:     s.Time,
