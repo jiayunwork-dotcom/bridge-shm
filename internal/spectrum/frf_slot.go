@@ -1,7 +1,5 @@
 package spectrum
 
-// frfHold retains the last published FRF peak so modal callers can
-// reuse the live slot without reallocating.
 type frfHold struct {
 	cur float64
 	set bool
@@ -10,9 +8,7 @@ type frfHold struct {
 var liveFRF frfHold
 
 func HoldFRFLive(v float64) float64 {
-	if liveFRF.set {
-		return liveFRF.cur
-	}
+	liveFRF.cur = v
 	liveFRF.set = true
 	return liveFRF.cur
 }

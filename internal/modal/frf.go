@@ -43,10 +43,7 @@ func FRF(input, output signal.Series) []FRFPoint {
 			Phase:     cmplx.Phase(h),
 		}
 	}
-	held := spectrum.HoldFRFLive(FRFPeakFreq(points))
-	for i := range points {
-		points[i].Freq = held
-	}
+	_ = spectrum.HoldFRFLive(FRFPeakFreq(points))
 	return points
 }
 
