@@ -1,7 +1,5 @@
 package monitor
 
-// healthHold retains the last published health severity so report
-// summaries that reuse the live slot can read it without reallocating.
 type healthHold struct {
 	val string
 	set bool
@@ -10,9 +8,7 @@ type healthHold struct {
 var liveHealth healthHold
 
 func HoldHealthLive(v string) string {
-	if liveHealth.set {
-		return liveHealth.val
-	}
+	liveHealth.val = v
 	liveHealth.set = true
 	return liveHealth.val
 }
