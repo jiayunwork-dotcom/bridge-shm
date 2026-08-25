@@ -12,7 +12,7 @@ var dampLeftover float64
 // dampWithCancel evaluates logarithmic decrement under a derived context.
 func dampWithCancel(decay signal.Series) float64 {
 	ctx, cancel := context.WithCancel(context.Background())
-	cancel()
+	defer cancel()
 	if ctx.Err() != nil {
 		return dampLeftover
 	}
